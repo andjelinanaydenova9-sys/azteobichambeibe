@@ -1,0 +1,93 @@
+:root{
+  --pink-1:#ffd1e8; 
+  --pink-2:#ff8fc7; 
+  --pink-3:#ff5aa5;
+  --rose:#fce7f3;
+  --shadow: 0 20px 40px rgba(255, 90, 165, .25);
+  --glass: rgba(255,255,255,.35);
+  --text:#5c284f;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  background: radial-gradient(1200px 600px at 0% 0%, #fff 0%, var(--pink-1) 40%, #fff0 41%),
+              radial-gradient(1200px 600px at 100% 100%, #fff 0%, var(--pink-2) 35%, #fff0 36%),
+              linear-gradient(135deg, #fff, var(--rose));
+  overflow:hidden;
+}
+
+.hearts{position:fixed; inset:0; pointer-events:none; overflow:hidden}
+.heart{position:absolute; opacity:.5; animation:float var(--t) linear infinite;}
+.heart svg{display:block; width:var(--s); height:var(--s)}
+@keyframes float{to{transform:translateY(-110vh) translateX(var(--x)) rotate(360deg); opacity:0}}
+
+.wrap{min-height:100%; display:grid; place-items:center; padding:24px}
+
+.card{
+  position:relative;
+  width:min(92vw, 440px);
+  aspect-ratio: 3/4;
+  border-radius:28px;
+  background:linear-gradient(165deg, #fff 0 35%, var(--glass) 36% 100%),
+             radial-gradient(180px 120px at 70% 0%, rgba(255,255,255,.9), #fff0),
+             linear-gradient(135deg, var(--pink-1), var(--pink-2));
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transform-style:preserve-3d;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1), filter .4s;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.6);
+}
+.card:hover{filter:saturate(1.05)}
+.card:active{transform:scale(.995)}
+
+.ribbon{
+  position:absolute; inset:auto -20% 65% -20%; height:120px;
+  background:linear-gradient(90deg, #fff8, #fff0 25% 75%, #fff8);
+  transform:rotate(-6deg);
+  filter:blur(2px);
+}
+.spark{position:absolute; width:10px; height:10px; background:#fff8; border-radius:50%; filter:blur(1px); box-shadow:0 0 18px #fff8}
+
+.title{
+  position:absolute; inset:20px 20px auto 20px;
+  font-weight:800; letter-spacing:.5px; font-size:clamp(20px, 4vw, 28px);
+  background:linear-gradient(90deg, #9c2f79, #ff5aa5);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 1px 0 #fff8;
+}
+.subtitle{position:absolute; inset:58px 20px auto 20px; opacity:.8; font-size:14px}
+
+/* Вградена сладка SVG илюстрация – панда с бутилка вода */
+.art{position:absolute; inset:auto 0 0 0; display:grid; place-items:end center; padding:18px}
+.art svg{width:85%; max-width:360px; filter:drop-shadow(0 8px 16px rgba(0,0,0,.12))}
+
+.message{
+  position:absolute; inset:0; display:grid; place-items:center; text-align:center;
+  padding:26px; background:rgba(255, 245, 251, .94);
+  transform:translateZ(40px) scale(.92); opacity:0; pointer-events:none;
+  transition:opacity .6s ease, transform .6s ease;
+}
+.message h2{margin:0 0 8px; font-size:clamp(22px, 5vw, 30px)}
+.message p{margin:0; opacity:.85}
+
+.card.open .message{opacity:1; transform:translateZ(40px) scale(1); pointer-events:auto}
+
+.close{
+  position:absolute; top:12px; right:12px; border:none; background:#fff; border-radius:999px; width:36px; height:36px; box-shadow:var(--shadow); cursor:pointer;
+  display:grid; place-items:center; font-size:18px; line-height:1; opacity:.9
+}
+.close:active{transform:scale(.96)}
+
+.hint{position:absolute; inset:auto 0 12px 0; text-align:center; font-size:12px; opacity:.7}
+
+.confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden}
+.piece{position:absolute; width:12px; height:6px; transform:translate(-50%,-50%); animation:drop var(--tt) ease-in forwards}
+@keyframes drop{to{transform:translate(var(--tx), 100vh) rotate(var(--r))}}
+
+@media (max-width:420px){
+  .subtitle{display:none}
+}
