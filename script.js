@@ -52,7 +52,7 @@ function playMusic() {
   if (!ytPlayer) {
     let holder = document.getElementById("yt-holder");
     let iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube.com/embed/3JWTaaS7LdU?autoplay=1";
+    iframe.src = "https://youtu.be/ILjSWXu8elg?si=6Ez-h3hL-40JBPAS";
     iframe.allow = "autoplay";
     holder.appendChild(iframe);
     ytPlayer = iframe;
